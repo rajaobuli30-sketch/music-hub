@@ -1,0 +1,12 @@
+{
+  "name": "music-hub",
+  "version": "1.0.0",
+  "description": "Single page Music Hub: speak a line and hear it as a song. HTML/CSS/JS frontend, Node.js + Express backend, SQLite database",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "express": "^4.21.0"
+  }
+}

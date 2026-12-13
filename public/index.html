@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h1>Music Hub</h1>
+      <button id="themeBtn" class="line dark theme">Dark mode</button>
+    </div>
+    <p>Say a line out loud and hear it turn into a song. Discover music in every language and keep your favourites.</p>
+  </header>
+  <p id="status" class="status" role="status"></p>
+
+  <main class="wrap">
+    <section class="studio" aria-label="Voice to song">
+      <h2>Voice to song</h2>
+      <div class="row3">
+        <label>Language<select id="lang">
+          <option value="en-IN">English (India)</option>
+          <option value="ta-IN">Tamil</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="en-US">English (US)</option>
+        </select></label>
+        <label>Mood<select id="mood">
+          <option value="auto">Auto (read my words)</option>
+          <option value="happy">Happy</option>
+          <option value="sad">Sad</option>
+          <option value="chill">Chill</option>
+          <option value="energetic">Energetic</option>
+        </select></label>
+        <label>Sound<select id="wave">
+          <option value="triangle">Soft keys</option>
+          <option value="sine">Flute</option>
+          <option value="square">Retro</option>
+          <option value="sawtooth">Synth</option>
+        </select></label>
+      </div>
+      <label>Tempo: <output id="tempoOut">112</output> BPM
+        <input id="tempo" type="range" min="60" max="160" value="112"></label>
+
+      <button id="micBtn" class="mic">Start speaking</button>
+      <label>Your words (speak, or type here)
+        <textarea id="lyrics" rows="3" maxlength="500" placeholder="For example: today is a beautiful day"></textarea></label>
+      <button id="makeBtn" class="solid">Make song</button>
+
+      <canvas id="roll" aria-label="Notes of the song"></canvas>
+      <p id="karaoke" class="karaoke" aria-hidden="true"></p>
+
+      <div class="row">
+        <button id="playBtn" class="solid">Play</button>
+        <button id="stopBtn" class="line">Stop</button>
+        <label class="check"><input id="sing" type="checkbox" checked> Voice sings along</label>
+      </div>
+      <div class="row">
+        <input id="songTitle" type="text" maxlength="100" placeholder="Song name" aria-label="Song name">
+        <button id="saveBtn" class="line">Save</button>
+        <button id="shareBtn" class="line">Share</button>
+        <button id="wavBtn" class="line">WAV</button>
+      </div>
+      <div id="shareBox" class="row" hidden>
+        <input id="shareUrl" type="text" readonly aria-label="Share link">
+      </div>
+    </section>
+
+    <section class="library" aria-label="Library">
+      <h2>Library</h2>
+      <input id="search" type="search" placeholder="Search songs" aria-label="Search songs">
+      <div class="row tight">
+        <label class="check dark"><input id="favOnly" type="checkbox"> Favourites only</label>
+        <button id="libAll" class="line dark">Play all</button>
+      </div>
+      <ul id="tracks" class="tracks"></ul>
+      <p id="empty" class="empty" hidden>No songs match. Make one or add a link below.</p>
+      <div id="player" class="player"></div>
+
+      <h3>Add a song link</h3>
+      <input id="linkTitle" type="text" maxlength="100" placeholder="Song name" aria-label="Link song name">
+      <input id="linkUrl" type="url" placeholder="YouTube link or direct audio link" aria-label="Song link">
+      <div class="row">
+        <button id="addBtn" class="solid dark">Add song</button>
+        <button id="findBtn" class="line dark">Find on YouTube</button>
+      </div>
+    </section>
+
+    <section class="discover" aria-label="Discover songs">
+      <h2>Discover songs</h2>
+      <p class="hint">Songs in every language, newest first. Each plays a 30 second preview. Use Full song to open it on YouTube.</p>
+      <div id="chips" class="chips"></div>
+      <div class="row">
+        <input id="discQ" type="search" placeholder="Song, singer or movie" aria-label="Search the catalog">
+        <button id="discBtn" class="solid dark">Search</button>
+        <button id="discAll" class="line dark">Play all</button>
+      </div>
+      <p id="discStatus" class="empty" role="status"></p>
+      <ul id="discList" class="tracks big"></ul>
+      <button id="moreBtn" class="line dark" hidden>Show more</button>
+    </section>
+
+    <section class="how" aria-label="How it works">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>1. You speak</b><span>The browser turns your voice into text.</span></li>
+        <li><b>2. Words become notes</b><span>Each syllable gets a note from a scale. The mood is read from your words.</span></li>
+        <li><b>3. A band joins</b><span>Chords, bass and a beat are added, and a voice sings along.</span></li>
+        <li><b>4. Backend and database</b><span>Node.js and Express save your songs in SQLite and fetch the catalog.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="np" class="np" hidden>
+    <img id="npArt" alt="">
+    <div class="npInfo"><b id="npTitle"></b><span id="npSub"></span></div>
+    <button id="npPrev" class="line dark" aria-label="Previous song">Prev</button>
+    <button id="npPlay" class="solid dark">Pause</button>
+    <button id="npNext" class="line dark" aria-label="Next song">Next</button>
+    <input id="npSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
